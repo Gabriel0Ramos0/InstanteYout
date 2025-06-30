@@ -1,60 +1,44 @@
-# YouTube Video Downloader
+# ⚡ InstanteYout
 
-Este script em Python permite baixar vídeos do YouTube com qualidade máxima de vídeo e áudio, e depois mescla ambos em um único arquivo `.mp4`.
+**InstanteYout** é uma aplicação com interface moderna e intuitiva para download rápido de vídeos ou músicas do YouTube.  
+Com suporte à escolha de diretório e modo de operação, foi construída utilizando `Python`, `eel` (para a interface web) e `yt-dlp` (para o download).
 
-## 🚨 Aviso Legal
+![Interface InstanteYout](IntanteYout.png)
 
-**Este programa é fornecido para fins educacionais e pessoais.**  
-O download de vídeos do YouTube pode violar os Termos de Serviço da plataforma. **Certifique-se de que você tem permissão para baixar o conteúdo antes de usá-lo.**  
-Use este programa de acordo com a lei e respeite os direitos dos criadores de conteúdo.
+## 🎯 Funcionalidades
 
-## 🛠 Funcionalidades
+- 🎵 Modo Áudio e 🎥 Modo Vídeo disponíveis
+- 📥 Download de conteúdo com qualidade máxima disponível
+- 📁 Seleção de diretório de salvamento personalizada
+- 🌐 Interface gráfica amigável feita com Eel e HTML/CSS
+- ⚙️ Mesclagem automática (via `yt-dlp` + `ffmpeg`)
 
-- Baixa o melhor vídeo e áudio disponíveis.
-- Mescla automaticamente o vídeo e o áudio em um arquivo `.mp4`.
-- Suporte para vídeos individuais (não suporta listas de reprodução).
+## 📦 Tecnologias e Bibliotecas Utilizadas
 
-## 🔧 Instalação
+- `Python`
+- `yt-dlp`
+- `eel`
+- `tkinter`
+- `subprocess`
+- `socket`
+- `ffmpeg` (externo)
 
-1. Clone o repositório para o seu ambiente local:
-    ```bash
-    git clone https://github.com/seu-usuario/nome-do-repositorio.git
-    cd nome-do-repositorio
-    ```
+## 🖥️ Interface
+- Campo para colar o link do YouTube
+- Campo de seleção de pasta destino
+- Botão para escolher o modo (áudio ou vídeo)
+- Indicação do modo ativo
+- Botão de ajuda: Como Usar?
 
-2. Instale as dependências necessárias:
-    ```bash
-    pip install yt-dlp
-    ```
+## 🧑‍💻 Autor
 
-3. Certifique-se de ter o **FFmpeg** instalado, pois ele é usado para mesclar o vídeo e o áudio:
-    - No Windows, baixe o [FFmpeg aqui](https://ffmpeg.org/download.html) e adicione-o ao seu PATH.
-    - No Linux/Mac, você pode instalar o FFmpeg via gerenciador de pacotes:
-        ```bash
-        sudo apt-get install ffmpeg  # Para Debian/Ubuntu
-        brew install ffmpeg          # Para macOS usando Homebrew
-        ```
+Desenvolvido por **Gabriel Ramos Corrêa**
 
-## 🚀 Como Usar
+💻 Desenvolvedor Full Stack em construção  
+🚀 Apaixonado por transformar ideias em soluções digitais  
+🧠 Focado em aprendizado contínuo e exploração de novas tecnologias  
+🎯 Explorador incansável do universo da programação  
 
-1. Defina a URL do vídeo que deseja baixar e a pasta onde deseja salvar o arquivo:
-    ```python
-    video_url = 'https://www.youtube.com/watch?v=EXEMPLO'
-    downloads_path = os.path.join(os.path.expanduser("~"), "Downloads")
-    save_path = os.path.join(downloads_path, 'Vídeos Youtube')
-    ```
+---
 
-2. Execute o script:
-    ```bash
-    python youtube_downloader.py
-    ```
-
-3. O vídeo será baixado, mesclado com o áudio e salvo na pasta especificada.
-
-## 📝 Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests para melhorias ou correções.
-
-## 📄 Licença
-
-Este projeto está licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+© Gabriel Ramos Corrêa – Todos os direitos reservados.

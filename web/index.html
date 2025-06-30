@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstanteYout</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="logo.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+
+</head>
+
+<body>
+    <div id="pagina">
+        <div id="logo" class="-flex">
+            <div id="modo" class="-flex">
+                <img id="musica" src="musica.png" alt="musica" onclick="modo('Música')" title="Música">
+                <img id="video" src="video.png" alt="video" onclick="modo('Vídeo')" title="Vídeo">
+            </div>
+            <h3>InstanteYout</h3>
+            <button id="sair" onclick="sair()">Sair</button>
+        </div>
+        <div id="conteudo">
+            <p style="margin-top: 0px;">Modo Ativo: <span id="modoAtivo"></span></p>
+            <p id="descritivo">Cole o link do youtube no campo abaixo:</p>
+            <input id="url" type="text" placeholder="Ex.: https://www.youtube.com/watch?v=abc123xyz" />
+
+            <div id="diretorio" class="-flex">
+                <input id="pasta" type="text" placeholder="Ex.: C:\Meus Downloads\YouTube" readonly />
+                <button id="selecionarPasta" onclick="selecionarPasta()">Selecionar Pasta</button>
+            </div>
+            <div id="botoes">
+                <button id="bAudio" onclick="baixarAudio()">Baixar</button>
+                <button id="bVideo" onclick="baixarVideo()">Baixar</button>
+                <button id="bSelecao" onclick="selecionarModo()">Selecionar Modo</button>
+            </div>
+            <button id="tutor" onclick="iniciarTutorial()" title="Tutorial">Como Usar?</button>
+            <img id="loading" src="loading.gif" style="display: none;">
+            <div id="status"></div>
+        </div>
+        <div id="rodape" class="-flex">
+            <p>@ Gabriel Ramos Corrêa. Todos os Direitos Reservados!</p>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
