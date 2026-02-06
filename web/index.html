@@ -15,10 +15,14 @@
     <div id="pagina">
         <div id="logo" class="-flex">
             <div id="modo" class="-flex">
-                <img id="musica" src="musica.png" alt="musica" onclick="modo('Música')" title="Música">
-                <img id="video" src="video.png" alt="video" onclick="modo('Vídeo')" title="Vídeo">
+                <img id="musica" src="musica.png" alt="musica" onclick="modo('Música')"
+                    title="Download de Música pelo Youtube Disponível!">
+                <img id="video" src="video.png" alt="video" onclick="modo('Vídeo')"
+                    title="Download de Vídeo pelo Youtube Disponível!">
+                <img id="spotify" src="spotify.png" alt="spotify" onclick="modo('Spotify')"
+                    title="Download de Música do Spotify Disponível!">
             </div>
-            <h3>InstanteYout</h3>
+            <h3>InstanteYout 2</h3>
             <button id="sair" onclick="sair()">Sair</button>
         </div>
         <div id="conteudo">
@@ -27,12 +31,13 @@
             <input id="url" type="text" placeholder="Ex.: https://www.youtube.com/watch?v=abc123xyz" />
 
             <div id="diretorio" class="-flex">
-                <input id="pasta" type="text" placeholder="Ex.: C:\Meus Downloads\YouTube" readonly />
+                <input id="pasta" type="text" placeholder="Ex.: C:\Meus Downloads\Músicas" readonly />
                 <button id="selecionarPasta" onclick="selecionarPasta()">Selecionar Pasta</button>
             </div>
             <div id="botoes">
                 <button id="bAudio" onclick="baixarAudio()">Baixar</button>
                 <button id="bVideo" onclick="baixarVideo()">Baixar</button>
+                <button id="bAudioSpotify" onclick="baixarAudioSpotify()">Baixar</button>
                 <button id="bSelecao" onclick="selecionarModo()">Selecionar Modo</button>
             </div>
             <button id="tutor" onclick="iniciarTutorial()" title="Tutorial">Como Usar?</button>
@@ -43,7 +48,6 @@
             <p>@ Gabriel Ramos Corrêa. Todos os Direitos Reservados!</p>
         </div>
     </div>
-
     <script type="text/javascript" src="/eel.js"></script>
     <script src="script.js"></script>
 </body>

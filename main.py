@@ -118,7 +118,7 @@ def merge_video_audio(video_file, audio_file, output_file):
         '-c:v', 'copy',
         '-c:a', 'aac',
         '-strict', 'experimental',
-        output_file 
+        output_file
     ]
 
     subprocess.run(
@@ -127,6 +127,61 @@ def merge_video_audio(video_file, audio_file, output_file):
         stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW
     )
+
+
+@eel.expose
+def download_spotify_audio(url, pasta_destino):
+    try:
+        import urllib.request
+        import re
+        import yt_dlp
+        import os
+
+        if not os.path.exists(pasta_destino):
+            return "❌ Pasta de destino não encontrada."
+
+        headers = {
+            "User-Agent": "Mozilla/5.0"
+        }
+
+        req = urllib.request.Request(url, headers=headers)
+        html = urllib.request.urlopen(
+            req).read().decode("utf-8", errors="ignore")
+
+        match = re.search(
+            r'<meta property="og:title" content="([^"]+)"',
+            html
+        )
+
+        if not match:
+            return "❌ Não foi possível extrair informações da música."
+
+        titulo_spotify = match.group(1).strip()
+
+        ydl_opts = {
+            'format': 'bestaudio/best',
+            'outtmpl': os.path.join(pasta_destino, '%(title)s.%(ext)s'),
+            'noplaylist': True,
+            'ffmpeg_location': os.path.join(BASE_DIR, 'ffmpeg.exe'),
+            'postprocessors': [{
+                'key': 'FFmpegExtractAudio',
+                'preferredcodec': 'mp3',
+                'preferredquality': '192',
+            }],
+            'quiet': True,
+            'no_warnings': True
+        }
+
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.extract_info(
+                f"ytsearch1:{titulo_spotify}",
+                download=True
+            )
+
+        return f"✅ Música '{titulo_spotify}' baixada com sucesso!"
+
+    except Exception as e:
+        return f"❌ Erro ao baixar música do Spotify:\n{str(e)}"
 
 
 @eel.expose

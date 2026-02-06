@@ -1,13 +1,13 @@
 console.log(`%c 
- _____          _              _           __     __           _    
-|_   _|        | |            | |          \\ \\   / /          | |   
-  | | _ __  ___| |_ __ _ _ __ | |_ ___      \\ \\_/ /__  _   _  | |_  
-  | || '_ \\/ __| __/ _\` | '_ \\| __/ _ \\      \\   / _ \\| | | | | __| 
- _| || | | \\__ \\ || (_| | | | | ||  __/       | | (_) | |_| | | |_  
- \\___/_| |_|___/\\__\\__,_|_| |_|\\__\\___|       |_|\\___/ \\__,_|  \\__| 
-`, 'color: #00ffea');
+ _____          _              _           __     __         _    
+|_   _|        | |            | |          \\ \\   / /        | |   
+  | | _ __  ___| |_ __ _ _ __ | |_ ___      \\ \\_/ /__  _   _| |_  
+  | || '_ \\/ __| __/ _\` | '_ \\| __/ _ \\      \\   / _ \\| | | | __| 
+ _| || | | \\__ \\ || (_| | | | | ||  __/       | | (_) | |_| | |_  
+ \\___/_| |_|___/\\__\\__,_|_| |_|\\__\\___|       |_|\\___/ \\__,_|\\__| 
+`, 'color: #e5ff00ff');
 
-console.log('%c📦 Versão: 1.0.0', 'color: #ffaa00; font-size: 14px;');
+console.log('%c📦 Versão: 2.0.0', 'color: #ffaa00; font-size: 14px;');
 console.log('%c👨‍💻 Desenvolvido por: Gabriel Ramos Corrêa', 'color: #00ff00; font-size: 14px;');
 
 async function selecionarPasta() {
@@ -17,19 +17,24 @@ async function selecionarPasta() {
     }
 }
 
-async function baixarAudio() {
-    const url = document.getElementById('url').value.trim();
-    const pasta = document.getElementById("pasta").value;
-
+function verificador(url, pasta) {
     if (!url) {
         aviso("Por favor, cole um link válido.");
-        return;
+        return false;
     }
 
     if (!pasta) {
         aviso("Por favor, selecione a pasta de destino.");
-        return;
+        return false;
     }
+    return true;
+}
+
+async function baixarAudio() {
+    const url = document.getElementById('url').value.trim();
+    const pasta = document.getElementById("pasta").value;
+
+    if (!verificador(url, pasta)) return;
 
     aviso("Aguarde...");
     document.getElementById("loading").style.display = "block";
@@ -50,16 +55,9 @@ async function baixarVideo() {
     const url = document.getElementById('url').value.trim();
     const pasta = document.getElementById("pasta").value;
 
-    if (!url) {
-        aviso("Por favor, cole um link válido.");
-        return;
-    }
+    if (!verificador(url, pasta)) return;
 
-    if (!pasta) {
-        aviso("Por favor, selecione a pasta de destino.");
-        return;
-    }
-
+    aviso("Aguarde...");
     document.getElementById("loading").style.display = "block";
     bloquearTela();
 
@@ -71,6 +69,27 @@ async function baixarVideo() {
         limpar();
     } catch (err) {
         aviso("Erro ao baixar o vídeo! Erro Interno!");
+    }
+}
+
+async function baixarAudioSpotify() {
+    const url = document.getElementById('url').value.trim();
+    const pasta = document.getElementById("pasta").value;
+
+    if (!verificador(url, pasta)) return;
+
+    aviso("Aguarde...");
+    document.getElementById("loading").style.display = "block";
+    bloquearTela();
+
+    try {
+        const resultado = await eel.download_spotify_audio(url, pasta)();
+        document.getElementById("loading").style.display = "none";
+        aviso(resultado);
+        desbloquearTela();
+        limpar();
+    } catch (err) {
+        aviso("Erro ao baixar o áudio! Erro Interno!");
     }
 }
 
@@ -161,27 +180,62 @@ function fecharTutorialSimples() {
     }
 }
 
-function modo(tipo) {
-    const botaoMusica = document.getElementById("bAudio");
-    const botaoVideo = document.getElementById("bVideo");
-    const botaoSelecao = document.getElementById("bSelecao");
+function verificaModo() {
+    const modoAtivo = document.getElementById("modoAtivo").textContent;
+    const pastaInput = document.getElementById('pasta');
+    const urlInput = document.getElementById('url');
 
-    if (tipo === 'Música') {
-        document.getElementById("modoAtivo").textContent = "Música (.mp3)";
-        botaoMusica.style.display = "block";
-        botaoSelecao.style.display = "none";
-        botaoVideo.style.display = "none";
-    } else if (tipo === 'Vídeo') {
-        document.getElementById("modoAtivo").textContent = "Vídeo (.mp4)";
-        botaoMusica.style.display = "none";
-        botaoSelecao.style.display = "none";
-        botaoVideo.style.display = "block";
+    if (modoAtivo === "Música Spotify (.mp3)") {
+        pastaInput.placeholder = "Ex.: C:\\Meus Downloads\\Spotify";
+        urlInput.placeholder = "Ex.: https://open.spotify.com/intl-pt/track/abc123xyz";
     } else {
-        document.getElementById("modoAtivo").textContent = "Nenhum";
-        botaoSelecao.style.display = "block";
-        botaoMusica.style.display = "none";
-        botaoVideo.style.display = "none";
+        pastaInput.placeholder = "Ex.: C:\\Meus Downloads\\Músicas";
+        urlInput.placeholder = "Ex.: https://www.youtube.com/watch?v=abc123xyz";
     }
+}
+
+function modo(tipo) {
+
+    const elementos = {
+        bAudio: document.getElementById("bAudio"),
+        bVideo: document.getElementById("bVideo"),
+        bAudioSpotify: document.getElementById("bAudioSpotify"),
+        bSelecao: document.getElementById("bSelecao"),
+        modoAtivo: document.getElementById("modoAtivo")
+    };
+
+    const modos = {
+        "Música": {
+            texto: "Música Youtube (.mp3)",
+            mostrar: ["bAudio"],
+        },
+        "Vídeo": {
+            texto: "Vídeo Youtube (.mp4)",
+            mostrar: ["bVideo"],
+        },
+        "Spotify": {
+            texto: "Música Spotify (.mp3)",
+            mostrar: ["bAudioSpotify"],
+        },
+        "default": {
+            texto: "Nenhum",
+            mostrar: ["bSelecao"],
+        }
+    };
+
+    const atual = modos[tipo] || modos["default"];
+    elementos.modoAtivo.textContent = atual.texto;
+
+    Object.keys(elementos).forEach(id => {
+        if (id !== "modoAtivo")
+            elementos[id].style.display = "none";
+    });
+
+    atual.mostrar.forEach(id => {
+        elementos[id].style.display = "block";
+    });
+
+    verificaModo();
 }
 
 let avisoTimeout = null;
@@ -219,7 +273,7 @@ const tutorialSteps = [
     },
     {
         element: '#url',
-        message: '🔗 Cole aqui o link do YouTube que você deseja baixar.',
+        message: '🔗 Cole aqui o link do YouTube ou Spotify que você deseja baixar.',
         position: 'bottom'
     },
     {
