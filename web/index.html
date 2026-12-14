@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -7,47 +7,127 @@
     <title>InstanteYout</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="logo.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
-
 </head>
 
 <body>
     <div id="pagina">
-        <div id="logo" class="-flex">
-            <div id="modo" class="-flex">
-                <img id="musica" src="musica.png" alt="musica" onclick="modo('Música')"
-                    title="Download de Música pelo Youtube Disponível!">
-                <img id="video" src="video.png" alt="video" onclick="modo('Vídeo')"
-                    title="Download de Vídeo pelo Youtube Disponível!">
-                <img id="spotify" src="spotify.png" alt="spotify" onclick="modo('Spotify')"
-                    title="Download de Música do Spotify Disponível!">
+        <header id="logo">
+            <div class="marca">
+                <div class="marca-icone" aria-hidden="true">IY</div>
+                <div class="marca-texto">
+                    <h3>InstanteYout</h3>
+                    <p>Seu conteúdo, do seu jeito.</p>
+                </div>
             </div>
-            <h3>InstanteYout 2</h3>
-            <button id="sair" onclick="sair()">Sair</button>
-        </div>
-        <div id="conteudo">
-            <p style="margin-top: 0px;">Modo Ativo: <span id="modoAtivo"></span></p>
-            <p id="descritivo">Cole o link do youtube no campo abaixo:</p>
-            <input id="url" type="text" placeholder="Ex.: https://www.youtube.com/watch?v=abc123xyz" />
+            <div id="modo" aria-label="Escolha uma função">
+                <button class="modo-opcao" id="musica" aria-pressed="false" onclick="modo('Música')" title="Selecionar música do YouTube">
+                    <img src="musica.png" alt=""><span>Música</span>
+                </button>
+                <button class="modo-opcao" id="video" aria-pressed="false" onclick="modo('Vídeo')" title="Selecionar vídeo do YouTube">
+                    <img src="video.png" alt=""><span>Vídeo</span>
+                </button>
+                <button class="modo-opcao" id="spotify" aria-pressed="false" onclick="modo('Spotify')" title="Selecionar música do Spotify">
+                    <img src="spotify.png" alt=""><span>Spotify</span>
+                </button>
+                <button class="modo-opcao" id="editar" aria-pressed="false" onclick="modo('Editar')" title="Recortar um trecho de áudio ou vídeo">
+                    <span class="modo-icone" aria-hidden="true">✂</span><span>Editar</span>
+                </button>
+            </div>
+            <button id="sair" onclick="sair()" title="Fechar o aplicativo">Sair</button>
+        </header>
 
-            <div id="diretorio" class="-flex">
-                <input id="pasta" type="text" placeholder="Ex.: C:\Meus Downloads\Músicas" readonly />
-                <button id="selecionarPasta" onclick="selecionarPasta()">Selecionar Pasta</button>
+        <main id="conteudo">
+            <div class="conteudo-cabecalho">
+                <span class="sobretitulo">MÍDIA SIMPLES</span>
+                <h1>Vamos começar?</h1>
+                <p>Baixe conteúdos ou recorte arquivos de áudio e vídeo.</p>
             </div>
-            <div id="botoes">
-                <button id="bAudio" onclick="baixarAudio()">Baixar</button>
-                <button id="bVideo" onclick="baixarVideo()">Baixar</button>
-                <button id="bAudioSpotify" onclick="baixarAudioSpotify()">Baixar</button>
-                <button id="bSelecao" onclick="selecionarModo()">Selecionar Modo</button>
+
+            <div class="tutorial-convite">
+                <span class="tutorial-icone" aria-hidden="true">?</span>
+                <div>
+                    <strong>Primeira vez por aqui?</strong>
+                    <p>Veja como usar o InstanteYout em poucos passos.</p>
+                </div>
+                <button id="tutor" onclick="iniciarTutorial()" title="Abrir tutorial guiado">Ver tutorial</button>
             </div>
-            <button id="tutor" onclick="iniciarTutorial()" title="Tutorial">Como Usar?</button>
-            <img id="loading" src="loading.gif" style="display: none;">
-            <div id="status"></div>
-        </div>
-        <div id="rodape" class="-flex">
-            <p>@ Gabriel Ramos Corrêa. Todos os Direitos Reservados!</p>
-        </div>
+
+            <div class="formulario" id="formularioDownload">
+                <div class="modo-atual">
+                    <span class="indicador"></span>
+                    Modo ativo: <strong id="modoAtivo"></strong>
+                </div>
+                <label id="descritivo" for="url">Cole o link do conteúdo</label>
+                <input id="url" type="text" placeholder="Ex.: https://www.youtube.com/watch?v=abc123xyz" />
+
+                <label class="rotulo-pasta" for="pasta">Salvar em</label>
+                <div id="diretorio">
+                    <input id="pasta" type="text" placeholder="Selecione uma pasta para salvar" readonly />
+                    <button id="selecionarPasta" onclick="selecionarPasta()">Escolher pasta</button>
+                </div>
+                <div id="botoes">
+                    <button id="bAudio" onclick="baixarAudio()">Baixar música</button>
+                    <button id="bVideo" onclick="baixarVideo()">Baixar vídeo</button>
+                    <button id="bAudioSpotify" onclick="baixarAudioSpotify()">Baixar música</button>
+                    <button id="bSelecao" onclick="selecionarModo()">Selecionar um modo</button>
+                </div>
+            </div>
+            <div class="formulario" id="formularioEdicao" style="display: none;">
+                <div class="modo-atual">
+                    <span class="indicador"></span>
+                    Edição: <strong>Remover trechos selecionados</strong>
+                </div>
+                <label class="rotulo-pasta" for="arquivoEdicao">Arquivo de áudio ou vídeo</label>
+                <div id="diretorioEdicao">
+                    <input id="arquivoEdicao" type="text" placeholder="Selecione um arquivo para recortar" readonly />
+                    <button id="selecionarArquivo" onclick="selecionarArquivoEdicao()">Escolher arquivo</button>
+                </div>
+                <div id="controlesRecorte" style="display: none;">
+                    <section class="linha-do-tempo" aria-label="Seleção dos trechos a remover">
+                        <div class="linha-do-tempo-cabecalho">
+                            <strong>Selecione os trechos a remover</strong>
+                            <span id="resumoLinhaTempo">Arraste para marcar</span>
+                            <span id="duracaoLinhaTempo">00:00.0</span>
+                        </div>
+                        <div id="linhaDoTempo" aria-hidden="true">
+                            <div id="marcasTrilho"></div>
+                            <div id="trechosMarcados"></div>
+                            <div id="trechoEmSelecao"></div>
+                        </div>
+                        <div id="escalaLinhaTempo" class="linha-do-tempo-escala" aria-hidden="true"></div>
+                        <p class="editor-dica">Arraste sobre a barra para marcar um trecho. As áreas vermelhas serão removidas; repita para adicionar outros.</p>
+                    </section>
+                    <div class="intervalo-recorte">
+                        <div>
+                            <label for="inicioRecorte">Início (segundos)</label>
+                            <input id="inicioRecorte" type="number" min="0" step="0.1" placeholder="Ex.: 30" />
+                        </div>
+                        <div>
+                            <label for="fimRecorte">Fim (segundos)</label>
+                            <input id="fimRecorte" type="number" min="0" step="0.1" placeholder="Ex.: 45" />
+                        </div>
+                        <button id="adicionarTrecho" onclick="adicionarTrechoManual()">Adicionar trecho</button>
+                    </div>
+                    <div class="lista-trechos-cabecalho">
+                        <strong id="quantidadeTrechos">Nenhum trecho selecionado</strong>
+                        <button id="limparTrechos" onclick="limparTrechos()" disabled>Limpar tudo</button>
+                    </div>
+                    <ul id="listaTrechos" aria-label="Trechos marcados para remoção"></ul>
+                    <div id="botoesEdicao">
+                        <button id="bRecortar" onclick="recortarTrecho()" disabled>Remover trechos e salvar cópia</button>
+                    </div>
+                </div>
+            </div>
+            <div class="resultado">
+                <div id="status" role="status" aria-live="polite"></div>
+            </div>
+        </main>
+        <footer id="rodape">
+            <span>Feito por Gabriel Ramos Corrêa</span>
+            <span class="rodape-versao">InstanteYout · Versão 3.0</span>
+        </footer>
     </div>
+    <img id="loading-gif-source" src="loading.gif" alt="" loading="eager" hidden>
     <script type="text/javascript" src="/eel.js"></script>
     <script src="script.js"></script>
 </body>
